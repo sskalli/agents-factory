@@ -1,13 +1,14 @@
-# Agentworkshop
+# Agents Factory
 
 Local experiments for building trustworthy AI coding-agent systems.
 
-## Layers
+## Monorepo structure
 
-- **Environment layer:** Docker-based, reusable sandboxes that give agents controlled access to files, commands, tests, and browser tooling.
-- **Workflow layer:** Explicit task, validation, review, and approval processes.
-- **Agent and skill layer:** Reusable agent roles, skill contracts, prompts, and policies.
+- [`agents-sandbox/`](./agents-sandbox) — Environment layer: controlled, reusable local execution environments for agents, including Docker sandbox lifecycle management, command execution, tests, and MCP tooling.
+- [`agents-toolbox/`](./agents-toolbox) — Workflow, skill, and agent definition layer: reusable workflows, agent roles, skills, prompt templates, validation policies, and orchestration definitions.
 
-## Status
+## Architecture
 
-The repository is intentionally starting small. The first proof of concept focuses only on the environment layer.
+`agents-sandbox` provides the execution capabilities. It is intentionally separate from workflow orchestration and agent decision-making.
+
+`agents-toolbox` defines what agents should do, in which order, and how their work is validated or approved. It can use the sandbox capabilities exposed by `agents-sandbox`.

@@ -1,12 +1,19 @@
 {
-  "name": "agentworkshop",
+  "name": "agents-factory",
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "agents-sandbox",
+    "agents-toolbox"
+  ],
   "engines": {
     "node": ">=22.18.0"
   },
   "scripts": {
-    "test": "echo \"No tests yet\""
+    "build": "npm run build --workspace agents-sandbox",
+    "test": "npm run test --workspace agents-sandbox",
+    "sandbox": "npm run sandbox --workspace agents-sandbox",
+    "mcp": "npm run mcp --workspace agents-sandbox"
   }
 }
