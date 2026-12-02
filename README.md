@@ -1,4 +1,4 @@
-# Agentworkshop
+# Agents Factory
 
 Local experiments for building trustworthy AI coding-agent systems.
 
