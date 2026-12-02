@@ -6,7 +6,18 @@
   "engines": {
     "node": ">=22.18.0"
   },
+  "bin": {
+    "agentworkshop": "./dist/cli.js",
+    "agentworkshop-mcp": "./dist/mcp-server.js"
+  },
   "scripts": {
-    "test": "echo \"No tests yet\""
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test --experimental-strip-types test/*.test.ts",
+    "sandbox": "node --experimental-strip-types src/cli.ts",
+    "mcp": "node --experimental-strip-types src/mcp-server.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "@types/node": "^22.10.2"
   }
 }
