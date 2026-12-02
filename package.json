@@ -3,21 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "agents-sandbox",
+    "agents-toolbox"
+  ],
   "engines": {
     "node": ">=22.18.0"
   },
-  "bin": {
-    "agentworkshop": "./dist/cli.js",
-    "agentworkshop-mcp": "./dist/mcp-server.js"
-  },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "test": "node --test --experimental-strip-types test/*.test.ts",
-    "sandbox": "node --experimental-strip-types src/cli.ts",
-    "mcp": "node --experimental-strip-types src/mcp-server.ts"
-  },
-  "devDependencies": {
-    "typescript": "^5.7.2",
-    "@types/node": "^22.10.2"
+    "build": "npm run build --workspace agents-sandbox",
+    "test": "npm run test --workspace agents-sandbox",
+    "sandbox": "npm run sandbox --workspace agents-sandbox",
+    "mcp": "npm run mcp --workspace agents-sandbox"
   }
 }
