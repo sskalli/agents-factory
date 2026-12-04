@@ -11,7 +11,7 @@
     "agents-factory-mcp": "./dist/mcp-server.js"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && node -e \"for (const f of ['dist/cli.js', 'dist/mcp-server.js']) require('node:fs').chmodSync(f, 0o755)\"",
     "test": "node --test --experimental-strip-types test/*.test.ts",
     "sandbox": "node --experimental-strip-types src/cli.ts",
     "mcp": "node --experimental-strip-types src/mcp-server.ts"
