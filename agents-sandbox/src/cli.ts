@@ -2,64 +2,82 @@
 import { parseArgs } from "node:util";
 import { execInSandbox, leaseSandbox, listSandboxes, releaseSandbox, runTests } from "./sandbox.ts";
 
-const { positionals, values } = parseArgs({
-  allowPositionals: true,
-  options: {
-    project: { type: "string" },
-    task: { type: "string" },
-    workspace: { type: "string" },
-    id: { type: "string" },
-    timeout: { type: "string" }
-  }
-});
+const USAGE = `Usage: agents-factory <action> [options]
 
-const [action] = positionals;
+  lease   [--project NAME] [--task NAME] [--workspace DIR]
+  exec    --id ID [--timeout MS] -- COMMAND [ARGS...]
+  test    --id ID [--timeout MS] [-- TEST COMMAND...]   (default: npm test)
+  release --id ID
+  list
+
+Put "--" before commands that take flags, e.g. exec --id X -- npm test --watch`;
+
+function parseTimeout(value: string | undefined): number | undefined {
+  if (value === undefined) return undefined;
+  const timeout = Number(value);
+  if (!/^\d+$/.test(value) || !Number.isSafeInteger(timeout) || timeout <= 0) {
+    throw new Error(`--timeout must be a positive integer number of milliseconds, got "${value}"`);
+  }
+  return timeout;
+}
 
 async function main(): Promise<void> {
-  if (action === "lease") {
-    const lease = await leaseSandbox({
-      project: values.project ?? "default",
-      task: values.task ?? "manual",
-      workspace: values.workspace ?? process.cwd()
-    });
-    console.log(JSON.stringify(lease, null, 2));
-    return;
-  }
+  const { positionals, values } = parseArgs({
+    allowPositionals: true,
+    options: {
+      project: { type: "string" },
+      task: { type: "string" },
+      workspace: { type: "string" },
+      id: { type: "string" },
+      timeout: { type: "string" },
+      help: { type: "boolean", short: "h" }
+    }
+  });
 
-  if (action === "exec") {
+  const [action, ...rest] = positionals;
+  const print = (value: unknown) => console.log(JSON.stringify(value, null, 2));
+  const requireId = () => {
     if (!values.id) throw new Error("--id is required");
-    const command = positionals.slice(1);
-    if (command.length === 0) throw new Error("A command is required");
-    const result = await execInSandbox(
-      values.id,
-      command,
-      values.timeout ? Number(values.timeout) : undefined
-    );
-    console.log(JSON.stringify(result, null, 2));
+    return values.id;
+  };
+
+  if (values.help) {
+    console.log(USAGE);
     return;
   }
 
-  if (action === "test") {
-    if (!values.id) throw new Error("--id is required");
-    const result = await runTests(values.id);
-    console.log(JSON.stringify(result, null, 2));
-    return;
+  switch (action) {
+    case "lease":
+      print(
+        await leaseSandbox({
+          project: values.project ?? "default",
+          task: values.task ?? "manual",
+          workspace: values.workspace ?? process.cwd()
+        })
+      );
+      return;
+    case "exec": {
+      const id = requireId();
+      if (rest.length === 0) throw new Error("A command is required");
+      print(await execInSandbox(id, rest, parseTimeout(values.timeout)));
+      return;
+    }
+    case "test": {
+      const id = requireId();
+      print(await runTests(id, rest.length > 0 ? rest : undefined, parseTimeout(values.timeout)));
+      return;
+    }
+    case "release":
+      print(await releaseSandbox(requireId()));
+      return;
+    case "list":
+      print(listSandboxes());
+      return;
+    default:
+      console.error(`Unknown action: ${action ?? "(none)"}`);
+      console.error(USAGE);
+      process.exitCode = 1;
   }
-
-  if (action === "release") {
-    if (!values.id) throw new Error("--id is required");
-    console.log(JSON.stringify(await releaseSandbox(values.id), null, 2));
-    return;
-  }
-
-  if (action === "list") {
-    console.log(JSON.stringify(listSandboxes(), null, 2));
-    return;
-  }
-
-  console.error(`Unknown action: ${action ?? "(none)"}`);
-  console.error("Usage: agents-factory <lease|exec|test|release|list> [options]");
-  process.exitCode = 1;
 }
 
 main().catch((error) => {
