@@ -1,5 +1,5 @@
 {
-  "name": "@agentworkshop/agents-sandbox",
+  "name": "@agents-factory/agents-sandbox",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -7,8 +7,8 @@
     "node": ">=22.18.0"
   },
   "bin": {
-    "agentworkshop": "./dist/cli.js",
-    "agentworkshop-mcp": "./dist/mcp-server.js"
+    "agents-factory": "./dist/cli.js",
+    "agents-factory-mcp": "./dist/mcp-server.js"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

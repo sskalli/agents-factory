@@ -58,7 +58,7 @@ async function main(): Promise<void> {
   }
 
   console.error(`Unknown action: ${action ?? "(none)"}`);
-  console.error("Usage: agentworkshop <lease|exec|test|release|list> [options]");
+  console.error("Usage: agents-factory <lease|exec|test|release|list> [options]");
   process.exitCode = 1;
 }
 
