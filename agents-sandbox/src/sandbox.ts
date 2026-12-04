@@ -27,7 +27,7 @@ export async function leaseSandbox(request: LeaseRequest): Promise<SandboxLease>
   }
 
   const id = randomUUID();
-  const containerName = `agentworkshop-${request.project}-${id.slice(0, 8)}`;
+  const containerName = `agents-factory-${request.project}-${id.slice(0, 8)}`;
 
   await createContainer({
     image: config.image,

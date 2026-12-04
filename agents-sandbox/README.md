@@ -1,6 +1,6 @@
 # agents-sandbox
 
-Environment layer for Agentworkshop.
+Environment layer for Agents Factory.
 
 Provides controlled, reusable local execution environments for AI coding agents, including Docker sandbox lifecycle management, command execution, test execution, and an MCP tool interface.
 

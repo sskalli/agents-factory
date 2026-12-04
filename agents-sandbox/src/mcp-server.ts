@@ -104,7 +104,7 @@ readline.on("line", async (line) => {
       result = {
         protocolVersion: "2025-06-18",
         capabilities: { tools: {} },
-        serverInfo: { name: "agentworkshop-environment", version: "0.1.0" }
+        serverInfo: { name: "agents-factory-environment", version: "0.1.0" }
       };
     } else if (request.method === "tools/list") {
       result = { tools };

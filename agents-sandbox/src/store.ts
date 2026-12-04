@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import type { SandboxLease } from "./types.ts";
 
-const statePath = resolve(".agentworkshop/state.json");
+const statePath = resolve(".agents-factory/state.json");
 
 export function readLeases(): SandboxLease[] {
   if (!existsSync(statePath)) return [];
